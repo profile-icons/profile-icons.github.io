@@ -245,18 +245,16 @@
         </button>
         <ButtonLocale />
 
-        {#if metadata.srcRepoUrl}
-          <a
-                  class="header-icon-button"
-                  href={metadata.srcRepoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={$t('openSource')}
-                  title={$t('githubRepository')}
-          >
-            <Octicon name="mark-github" />
-          </a>
-        {/if}
+        <a
+          class="header-icon-button"
+          href="https://github.com/profile-icons/github-sites-gallery/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label={$t('openSource')}
+          title={$t('githubRepository')}
+        >
+          <Octicon name="mark-github" />
+        </a>
       </div>
     </div>
   </header>
