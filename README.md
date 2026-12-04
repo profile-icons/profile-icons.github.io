@@ -1,6 +1,6 @@
-# GitHub Sites Gallery
+# [GitHub Sites Gallery](https://github.com/profile-icons/github-sites-gallery)
 
-Deploy a site preview gallery for sites linked to or deployed from public/private user/organization repositories.
+Deploy a preview gallery for sites linked to or deployed from public/private user/organisation GitHub repositories.
 
 Filter by:
 
@@ -59,18 +59,27 @@ jobs:
 ```json
 {
   "name": "",
+  "profile": "",
   "usernames": [],
   "links": {},
-  "gaId": "",
   "locales": [],
+  "seo": {
+    "title": "",
+    "description": "",
+    "gaId": ""
+  }
 }
 ```
 
-- `name`: Optional: display name for the site heading and browser tab title.
-- `usernames`: **Required**: username(s) associated with user/org repos deploying/linking the previewed site(s).
-- `links`: Optional: website and social media mapped URLs for site heading icon links.
-- `gaId`: Optional: GA4 measurement ID (example: `G-XXXXXXXXXX`).
-- `locales`: Optional: target language codes for dynamic repo description translations.
+- `name`: _Optional_ display name for the site heading and browser tab title.
+- `profile`: _Optional_ GitHub username for the gallery identity, avatar, favicon and social preview image.
+- `usernames`: username(s) associated with user/org repos deploying/linking the previewed site(s).
+- `links`: _Optional_ website and social media mapped URLs for site heading icon links.
+- `seo.title`: _Optional_ SEO title; default `{name} | Site Gallery`. Write in English for translations.
+- `seo.description`: _Optional_ SEO description; defaults to a generic gallery description.
+- `seo.gaId`: _Optional_ SEO GA4 measurement ID (`G-XXXXXXXXXX`).
+- `locales`: _Optional_ target language codes for dynamic repo description translations from english.
+
   <details><summary>Valid locale code values for translation are listed here (mapped to respective language-key for reference) </summary>
 
   ```json
@@ -95,7 +104,6 @@ jobs:
     "Czech": "cs",
     "Danish": "da",
     "Dutch": "nl",
-    "English": "en",
     "Estonian": "et",
     "Finnish": "fi",
     "French": "fr",
@@ -185,12 +193,16 @@ jobs:
 ```json
 {
   "name": "Adam",
+  "profile": "r055a",
   "usernames": ["r055a", "profile-icons", "uni-projects-demos"],
   "links": {
     "BuyMeaCoffee": "https://buymeacoffee.com/kawhe.kiwi",
     "GitHub": "https://r055a.github.io/r055a"
   },
-  "gaId": "",
+  "seo": {
+    "title": "{name} | Project Web UI Gallery",
+    "description": "Interactive UI demonstrations of GitHub projects."
+  },
   "locales": ["sv", "de", "fr"]
 }
 ```

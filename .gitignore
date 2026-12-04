@@ -158,7 +158,8 @@ vite.config.ts.timestamp-*
 
 build/
 static/
-src/lib/data/sites.json
+src/lib/data/*.json
+.gallery-config/
 scripts/translator/target/
 **/target/
 

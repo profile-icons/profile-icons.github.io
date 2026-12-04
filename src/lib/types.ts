@@ -35,11 +35,13 @@ export interface Site {
   readonly trafficClones?: number | null
   readonly createdAt: string | null
   readonly activityAt: string | null
+  readonly screenshotDark?: string
   readonly screenshot: string
 }
 
 export interface Profile {
   readonly login: string
+  readonly type?: 'Person' | 'Organization'
   readonly name: string | null
   readonly avatarUrl: string
   readonly profileUrl: string

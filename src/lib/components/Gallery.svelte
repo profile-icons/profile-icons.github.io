@@ -32,7 +32,7 @@
 
   export let sites: readonly Site[] = []
   export let metadata: GalleryMetadata
-  export let titleName: string
+  export let pageTitle: string
   export let siteLinks: readonly SiteLink[] = []
 
   let query: string = ''
@@ -181,6 +181,7 @@
   <header class="topbar">
     <div class="header-layout">
       <div class="brand">
+        {#if metadata.profile.avatarUrl && metadata.profile.profileUrl}
         <a
                 class="brand-avatar-link"
                 href={metadata.profile.profileUrl}
@@ -190,8 +191,9 @@
         >
           <img class="brand-avatar" src={metadata.profile.avatarUrl} alt="" width="34" height="34" />
         </a>
+        {/if}
         <div>
-          <h1>{$t('pageTitle', { name: titleName })}</h1>
+          <h1>{pageTitle}</h1>
           <span>{$t('deployed', { count: sites.length })}</span>
         </div>
       </div>
@@ -265,7 +267,7 @@
     {#if pageSites.length}
       <div class="site-grid" style={`--columns: ${cols}; --rows: ${rows};`}>
         {#each pageSites as site (site.repoUrl)}
-          <SiteCard {site} />
+          <SiteCard {site} {theme} />
         {/each}
       </div>
     {:else}
